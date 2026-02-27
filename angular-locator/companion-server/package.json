@@ -1,0 +1,16 @@
+{
+    "name": "angular-locator-companion",
+    "version": "1.0.0",
+    "description": "Companion server for AngularLocator extension that opens files in IDE",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "node-html-parser": "^6.1.12",
+        "through2": "^4.0.2",
+        "plugin-error": "^1.0.1"
+    }
+}

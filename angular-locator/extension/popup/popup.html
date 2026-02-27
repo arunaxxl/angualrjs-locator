@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>AngularLocator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      width: 300px;
+      margin: 0;
+      padding: 16px;
+      color: #333;
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status {
+      padding: 8px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .status.connected {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .status.disconnected {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+
+    p {
+      font-size: 13px;
+      margin-bottom: 16px;
+      color: #555;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 12px;
+    }
+
+    input[type="text"] {
+      font-family: monospace;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    button {
+      width: 100%;
+      padding: 8px;
+      background-color: #E44D26;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #d13d19;
+    }
+
+    #feedback {
+      margin-top: 8px;
+      font-size: 12px;
+      text-align: center;
+      color: #2e7d32;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h2><svg width="20" height="20" viewBox="0 0 250 250">
+      <path fill="#b52e31"
+        d="M125 30L31.9 63.2l14.2 123.1L125 230l78.9-43.8 14.2-123ZM108.3 170.6h-21.1l20.4-56.1-26.6-.1 41.5-62 1.3 27.6-23.7.1 8.2 90.5zm61.2 0h-21.2l-23-45.7h-3l-2.4 45.7H97L109.5 56h23l37 114.6zm-39.7-65.7h16l-8.4-23.7-7.6 23.7z" />
+    </svg> AngularLocator</h2>
+
+  <div id="statusIndicator" class="status disconnected">
+    Server: Checking...
+  </div>
+
+  <p>💡 Hold <strong>Alt</strong> and hover over any element. <strong>Alt+Click</strong> to open source in IDE.</p>
+
+  <div class="form-group">
+    <label for="projectRoot">Project Root (source directory)</label>
+    <input type="text" id="projectRoot" placeholder="C:\path\to\your\angularjs-project\src">
+    <div class="hint">The folder where the server searches for controllers/directives</div>
+  </div>
+
+  <div class="form-group">
+    <label for="ideSelect">Preferred IDE</label>
+    <select id="ideSelect">
+      <option value="vscode">VS Code</option>
+      <option value="webstorm">WebStorm / IntelliJ</option>
+      <option value="atom">Atom</option>
+    </select>
+  </div>
+
+  <button id="saveBtn">Save Settings</button>
+  <div id="feedback">Saved!</div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
